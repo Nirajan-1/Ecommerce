@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import init_routers
+from backend.app.api import init_routers
 
 
 app = FastAPI(

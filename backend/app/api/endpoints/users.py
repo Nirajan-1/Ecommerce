@@ -3,9 +3,9 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.future import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.users import User
-from app.schemas.users import UserResponse
-from app.dependencies.db import get_db
+from backend.app.models.users import User
+from backend.app.schemas.users import UserResponse
+from backend.app.dependencies.db import get_db
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
