@@ -28,6 +28,9 @@ langchain = ">=1.0.7"
 langgraph = ">=1.0.3"
 pydantic-settings = ">=2.10.1"
 sqlalchemy = { extras = ["asyncio"], version = ">=2.0.41" }
+python-jose = "^3.5.0"
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+cryptography = "^46.0.3"
 
 [tool.poetry.group.dev.dependencies]
 uvicorn = "^0.40.0"

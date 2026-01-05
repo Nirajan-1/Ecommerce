@@ -6,7 +6,7 @@ from backend.app.api.endpoints.admin import router as admin_router
 from backend.app.api.endpoints.analytics import router as analytics_router
 from backend.app.api.endpoints.review import router as review_router
 from backend.app.api.endpoints.order import router as order_router
-
+from backend.app.api.endpoints.auth import router as auth_router
 
 def init_routers(app: FastAPI) -> None:
     app.include_router(users_router)
@@ -16,6 +16,7 @@ def init_routers(app: FastAPI) -> None:
     app.include_router(analytics_router)
     app.include_router(review_router)
     app.include_router(order_router)
+    app.include_router(auth_router)
 
 
 __all__ = [
