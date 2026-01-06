@@ -13,8 +13,8 @@ async def login_user(db: AsyncSession, email:str, password:str):
     )
     result = await db.execute(user_query,{"email":email})
     user = result.mappings().one_or_none()
-    
-    if not user or not verify_password(password, user.password_hash):
+    print(user.password_hash)
+    if not user or not verify_password(user.password_hash, password):
         raise HTTPException(status_code=401, detail="Invalid password")
     
     access_token = create_access_token({"sub": str(user.user_id)})
@@ -24,6 +24,5 @@ async def login_user(db: AsyncSession, email:str, password:str):
         "access_token":access_token,
         "refresh_token":refresh_token,
         "token_type":"bearer"
-
     }
 

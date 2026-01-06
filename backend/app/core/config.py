@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     DATABASE_HOST: str = Field(default="", description="Database host")
     DATABASE_NAME: str = Field(default="", description="Database name")
 
+    SECRET_KEY: str = Field(default="", description="Secret Key")
+
     model_config = SettingsConfigDict(
         env_file=".env", extra="ignore", env_file_encoding="utf-8"
     )

@@ -1,15 +1,10 @@
-import hashlib
-import hmac
+from argon2 import PasswordHasher
 
-# Fixed salt (or per-user salt if you store one)
-SALT = b"my_super_secret_salt"
+
+password_hasher = PasswordHasher()
 
 def hash_password(password: str) -> str:
-    # SHA-256 + HMAC
-    return hmac.new(SALT, password.encode('utf-8'), hashlib.sha256).hexdigest()
+    return password_hasher.hash(password)
 
-def verify_password(password: str, password_hash: str) -> bool:
-    return hmac.compare_digest(
-        hash_password(password),
-        password_hash
-    )
+def verify_password(password_hash: str, password: str) -> bool:
+    return password_hasher.verify(password_hash, password)

@@ -144,7 +144,7 @@ async def set_user_password (db: AsyncSession, email:str, password:str):
         raise HTTPException(status_code=404, detail="user not found")
 
     if user["password_hash"]is not None:
-        raise HTTPException(status_code=400, detail="User already exist")
+        raise HTTPException(status_code=400, detail="Password already set")
     
     password_hash = hash_password(password)
 

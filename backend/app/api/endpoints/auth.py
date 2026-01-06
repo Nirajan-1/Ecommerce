@@ -9,11 +9,11 @@ from backend.app.auth.jwt import decode_token, create_access_token
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
-@router.post("/login", response_model=TokenResponse)
+@router.post("/tokens", response_model=TokenResponse)
 async def login(payload: UserLogin, db:AsyncSession=Depends(get_db)):
-    return await login_user(payload.email, payload.password, db)
+    return await login_user(db, payload.email, payload.password)
 
-@router.post("/refresh")
+@router.post("/tokens/refresh")
 async def refresh_token(refresh_token: str):
     payload = decode_token(refresh_token)
     user_id = payload["sub"]

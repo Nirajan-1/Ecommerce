@@ -8,11 +8,11 @@ from backend.app.auth.rbac import require_role
 
 router = APIRouter(prefix='/admin', tags=["Admin"], dependencies=[Depends(require_role("admin"))])
 
-@router.get("/explain-orders")
+@router.get("/orders")
 async def explain_orders(order_date: str, db: AsyncSession = Depends(get_db)):
     return await admin_service.explain_orders_by_order_date(db, order_date)
 
-@router.post("/create-orders-index")
+@router.post("/indexes/orders")
 async def orders_index(db: AsyncSession = Depends(get_db)):
     try:
         await admin_service.create_order_index(db)
@@ -20,7 +20,7 @@ async def orders_index(db: AsyncSession = Depends(get_db)):
     except SQLAlchemyError as e:
         return {"status":"error", "message":str(e)}
 
-@router.post("/create-inventory-index")
+@router.post("/indexes/inventory")
 async def inventory_index(db: AsyncSession = Depends(get_db)):
     try:
         await admin_service.create_inventory_index_on_product_id_and_warehouse_id(db)
@@ -29,7 +29,7 @@ async def inventory_index(db: AsyncSession = Depends(get_db)):
         return {"status":"error", "message":str(e)}
 
 
-@router.post("/create-shipment-view")
+@router.post("/views/shipment")
 async def shipment_view(db: AsyncSession = Depends(get_db)):
     try:
         await admin_service.create_shipment_view(db)

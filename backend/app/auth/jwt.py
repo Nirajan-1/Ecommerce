@@ -1,7 +1,8 @@
 from datetime import datetime, timedelta, timezone
-from jose import jwt 
+import jwt 
+from backend.app.core.config import settings
 
-SECRET_KEY = "appdsfsdjflkj45734987vdfvhjk"
+SECRET_KEY=settings.SECRET_KEY
 ALGORITHM = "HS256"
 ACCESS_TOEKN_EXPIRE_MINUTES=15
 REFRESH_TOKEN_EXPIRE_DAYS=7
