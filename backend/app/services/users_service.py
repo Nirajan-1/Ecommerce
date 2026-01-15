@@ -1,5 +1,7 @@
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import HTTPException
+from backend.app.auth.password_utils import hash_password
 
 async def get_active_high_tier_users(db: AsyncSession) -> list[dict]:
     """
@@ -120,3 +122,34 @@ async def get_users_by_total_spend(db:AsyncSession, total_spend: int) -> list[di
 
 
 
+async def set_user_password (db: AsyncSession, email:str, password:str):
+    existing_user_query = text(
+        '''
+            select * from users where email=:email
+        '''
+    )
+
+    set_password_query = text(
+        '''
+            update users set password_hash =:hashed_password where email=:email;
+        '''
+    )
+
+    
+    result = await db.execute(existing_user_query, {"email": email})
+    
+    user = result.mappings().one_or_none()
+    
+    if not user:
+        raise HTTPException(status_code=404, detail="user not found")
+
+    if user["password_hash"]is not None:
+        raise HTTPException(status_code=400, detail="Password already set")
+    
+    password_hash = hash_password(password)
+
+    
+    await db.execute(set_password_query, {"hashed_password":password_hash, "email":email})
+    await db.commit()
+    return {"message": "Password set sucessfully"}  
+         
